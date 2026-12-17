@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>歡迎來到我們家！ | Welcome to Our Home! (2027 Homestay Guide)</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sage: {
+              DEFAULT: '#4A6B5D',
+              light: '#EAF0ED',
+              dark: '#385247',
+            },
+            terracotta: {
+              DEFAULT: '#C86D51',
+              light: '#FCEEE9',
+            },
+            ink: '#2D3436',
+            muted: '#6B7280',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(74, 107, 93, 0.06)',
+            card: '0 4px 16px rgba(45, 52, 54, 0.04)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF7F2;
+      color: #2D3436;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Language visibility toggles */
+    body[data-lang="en"] .lang-zh,
+    body[data-lang="en"] .lang-ko {
+      display: none !important;
+    }
+    body[data-lang="zh"] .lang-en,
+    body[data-lang="zh"] .lang-ko {
+      display: none !important;
+    }
+    body[data-lang="ko"] .lang-zh,
+    body[data-lang="ko"] .lang-en {
+      display: none !important;
+    }
+    body[data-lang="en"] .lang-en.sub-text,
+    body[data-lang="ko"] .lang-ko.sub-text {
+      font-size: 0.92rem;
+      color: #2D3436;
+      font-weight: 500;
+    }
+
+    /* Smooth accordion */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 600px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbar for horizontal scroll containers */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal animations */
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-open .modal-backdrop {
+      animation: modalFadeIn 0.2s ease-out forwards;
+    }
+    .modal-open .modal-panel {
+      animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body data-lang="both" class="bg-cream text-ink min-h-screen pb-16">
+
+  <!-- Sticky Top Navigation & Language Switcher -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage/10">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold shadow-sm">
+          TW
+        </span>
+        <div class="leading-tight">
+          <p class="text-sm font-bold text-sage-dark lang-zh">2027 寄宿歡迎指南</p>
+          <p class="text-xs font-medium text-muted lang-en">Homestay Guide 2027</p>
+          <p class="text-[11px] font-medium text-muted/90 lang-ko">2027 홈스테이 환영 가이드</p>
+        </div>
+      </div>
+
+      <!-- Language Toggle Pills -->
+      <div class="inline-flex bg-white p-1 rounded-full border border-sage/15 shadow-sm" role="group" aria-label="Language switcher">
+        <button type="button" data-set-lang="both" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-sage text-white">
+          三語 All
+        </button>
+        <button type="button" data-set-lang="zh" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all text-muted hover:text-ink">
+          中文
+        </button>
+        <button type="button" data-set-lang="en" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all text-muted hover:text-ink">
+          EN
+        </button>
+        <button type="button" data-set-lang="ko" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all text-muted hover:text-ink">
+          한국어
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- 1. Header & Welcome Hero Banner (No 3-card summary stats row) -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-sage/10 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-sage-light/70 pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-terracotta-light/60 pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-semibold mb-4">
+          <span>🏡</span>
+          <span class="lang-zh">2027 / 01 / 15 – 2027 / 03 / 31</span>
+          <span class="lang-en text-sage-dark/90">Jan 15 – Mar 31, 2027</span>
+          <span class="lang-ko text-sage-dark/80">2027년 1월 15일 – 3월 31일</span>
+        </span>
+
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-snug mb-1 lang-zh">
+          歡迎來到我們家！
+        </h1>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-lg font-bold text-ink lang-zh">2027 年 1–3 月互動式行事曆</h3>
+            <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="lang-zh">☁️ 雲端即時共編中</span>
+              <span class="lang-en">Live Sync</span>
+              <span class="lang-ko">실시간 동기화</span>
+            </span>
+          </div>
+          <p class="text-xs font-medium text-muted lang-en sub-text">Interactive 2027 Calendar (Tap any day for full details)</p>
+          <p class="text-xs font-medium text-muted/90 lang-ko sub-text">2027년 1–3월 인터랙티브 달력 (날짜를 눌러 상세 일정을 확인하세요)</p>
+        </div>
+
+        <!-- Daily Details Toggle, Add Event & Month Tabs -->
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button id="header-add-event-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl text-xs font-semibold bg-terracotta text-white hover:bg-terracotta/90 active:scale-95 transition-all shadow-sm">
+            <span>＋</span>
+            <span class="lang-zh">新增行程</span>
+            <span class="lang-en">Add Event</span>
+            <span class="lang-ko">일정 추가</span>
+          </button>
+
+          <button id="toggle-details-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-semibold border border-sage/20 bg-sage-light text-sage-dark hover:bg-sage hover:text-white active:scale-95 transition-all">
+            <span id="toggle-details-icon">▾</span>
+            <span id="toggle-details-label">
+              <span class="lang-zh">收合每日明細</span>
+              <span class="lang-en">Collapse Details</span>
+              <span class="lang-ko">상세 접기</span>
+            </span>
+          </button>
+
+          <div class="inline-flex bg-cream p-1 rounded-2xl border border-sage/10">
+            <button type="button" data-month="0" class="month-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all bg-white text-sage-dark shadow-sm">
+              Jan <span class="lang-zh">1月</span><span class="lang-ko">1월</span>
+            </button>
+            <button type="button" data-month="1" class="month-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all text-muted hover:text-ink">
+              Feb <span class="lang-zh">2月</span><span class="lang-ko">2월</span>
+            </button>
+            <button type="button" data-month="2" class="month-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all text-muted hover:text-ink">
+              Mar <span class="lang-zh">3月</span><span class="lang-ko">3월</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Person-Based Color Legend (Lynn, Benjamin, Murphy, Family/Shared) -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-muted mb-4 px-1">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+          <span class="lang-zh">Lynn 的行程</span>
+          <span class="lang-en">Lynn's Schedule</span>
+          <span class="lang-ko">린(Lynn)의 일정</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span class="lang-zh">千凜的行程</span>
+          <span class="lang-en">Benjamin's Schedule</span>
+          <span class="lang-ko">벤자민(千凜)의 일정</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+          <span class="lang-zh">子墨的行程</span>
+          <span class="lang-en">Murphy's Schedule</span>
+          <span class="lang-ko">머피(子墨)의 일정</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span class="lang-zh">全家 / 共同</span>
+          <span class="lang-en">Family / Shared</span>
+          <span class="lang-ko">가족 / 공통</span>
+        </span>
+        <span class="text-sage font-semibold">(1/15–3/28)</span>
+      </div>
+
+      <!-- Weekday Headers -->
+      <div class="grid grid-cols-7 gap-1 sm:gap-1.5 mb-1.5 text-center text-[10px] sm:text-xs font-bold text-muted uppercase">
+        <div class="py-1 text-terracotta">Sun <span class="hidden sm:inline lang-zh">日</span></div>
+        <div class="py-1">Mon <span class="hidden sm:inline lang-zh">一</span></div>
+        <div class="py-1">Tue <span class="hidden sm:inline lang-zh">二</span></div>
+        <div class="py-1">Wed <span class="hidden sm:inline lang-zh">三</span></div>
+        <div class="py-1">Thu <span class="hidden sm:inline lang-zh">四</span></div>
+        <div class="py-1">Fri <span class="hidden sm:inline lang-zh">五</span></div>
+        <div class="py-1 text-sage">Sat <span class="hidden sm:inline lang-zh">六</span></div>
+      </div>
+
+      <!-- Calendar Days Grid -->
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+    </section>
+
+    <!-- 3. Family Profile Cards -->
+    <section class="space-y-4">
+      <div class="px-1">
+        <h3 class="text-lg font-bold text-ink lang-zh">家庭成員介紹</h3>
+        <p class="text-xs font-medium text-muted lang-en sub-text">Meet the Family</p>
+        <p class="text-xs font-medium text-muted/90 lang-ko sub-text">우리 가족을 소개합니다</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Dad: Johnson -->
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-sage/10 flex flex-col gap-1.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-sage-light text-sage-dark flex items-center justify-center text-base shrink-0">👨</span>
+            <div>
+              <h4 class="text-sm font-bold text-ink lang-zh">爸爸｜陳彥穎 Johnson</h4>
+              <p class="text-xs font-bold text-sage lang-en">Dad · Johnson (陳彥穎)</p>
+              <p class="text-[11px] font-bold text-sage-dark/90 lang-ko">아빠 · 존슨(Johnson)</p>
+            </div>
+          </div>
+          <p class="text-xs font-semibold text-sage-dark mt-1 lang-zh">背景：公衛醫學</p>
+          <p class="text-[11px] font-medium text-sage lang-en">Background: Public Health Medicine</p>
+          <p class="text-[11px] font-medium text-sage/90 lang-ko">배경: 공중보건의학</p>
+          <p class="text-xs text-muted leading-relaxed lang-zh">平日白天上班，偶爾會加班或值班。</p>
+          <p class="text-[11px] text-muted/90 leading-relaxed lang-en sub-text">Works daytime on weekdays; occasionally works overtime or has hospital duty.</p>
+          <p class="text-[11px] text-muted/90 leading-relaxed lang-ko sub-text">평일 낮에 출근하며, 가끔 야근이나 당직 근무가 있습니다.</p>
+        </div>
+
+        <!-- Mom: Lynn -->
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-sage/10 flex flex-col gap-1.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-base shrink-0">👩</span>
+            <div>
+              <h4 class="text-sm font-bold text-ink lang-zh">媽媽｜吳嘉麟 Lynn</h4>
+              <p class="text-xs font-bold text-purple-700 lang-en">Mom · Lynn (吳嘉麟)</p>
+              <p class="text-[11px] font-bold text-purple-600/90 lang-ko">엄마 · 린(Lynn)</p>
+            </div>
+          </div>
+          <p class="text-xs font-semibold text-sage-dark mt-1 lang-zh">線上國高中數學老師（日語進修中）</p>
+          <p class="text-[11px] font-medium text-sage lang-en">Online Junior &amp; Senior High Math Tutor (Studying Japanese)</p>
+          <p class="text-[11px] font-medium text-sage/90 lang-ko">온라인 중·고등 수학 선생님 (일본어 공부 중)</p>
+          <p class="text-xs text-muted lang-zh">背景：預防醫學、航太醫學、運動醫學</p>
+          <p class="text-[11px] text-muted/90 lang-en">Background: Preventive Medicine, Aerospace Medicine &amp; Sports Medicine</p>
+          <p class="text-[11px] text-muted/90 lang-ko">배경: 예방의학, 항공우주의학, 스포츠의학</p>
+          <p class="text-xs text-muted leading-relaxed lang-zh">原則上週一至週六晚上 8 點後教課，週六與週日上午也有課。</p>
+          <p class="text-[11px] text-muted/90 leading-relaxed lang-en sub-text">Generally teaches Mon–Sat after 8:00 PM, plus Sat &amp; Sun mornings.</p>
+          <p class="text-[11px] text-muted/90 leading-relaxed lang-ko sub-text">보통 월~토 저녁 8시 이후와 토·일요일 오전에 수업이 있습니다.</p>
+        </div>
+
+        <!-- Older Brother: Benjamin (Yellow tag) -->
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-amber-200/80 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-base shrink-0">👦</span>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 class="text-sm font-bold text-ink lang-zh">哥哥｜千凜 Benjamin</h4>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-bold">
+                <span class="lang-zh">黃色行程</span><span class="lang-en">Yellow</span><span class="lang-ko">노란색</span>
+              </span>
+            </div>
+            <p class="text-xs font-bold text-amber-700 lang-en">Older Brother · Benjamin (千凜)</p>
+            <p class="text-[11px] font-bold text-amber-600 lang-ko">형 · 벤자민(千凜)</p>
+            <p class="text-xs text-muted mt-0.5 lang-zh">銘傳國小 4 年級</p>
+            <p class="text-[11px] text-muted/90 lang-en">Mingchuan Elementary School, Grade 4</p>
+            <p class="text-[11px] text-muted/90 lang-ko">밍촨(銘傳) 초등학교 4학년</p>
+          </div>
+        </div>
+
+        <!-- Younger Brother/Sibling: Murphy (Blue tag) -->
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-sky-200/80 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-base shrink-0">🧒</span>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 class="text-sm font-bold text-ink lang-zh">弟弟｜子墨 Murphy</h4>
+              <span class="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-bold">
+                <span class="lang-zh">藍色行程</span><span class="lang-en">Blue</span><span class="lang-ko">파란색</span>
+              </span>
+            </div>
+            <p class="text-xs font-bold text-sky-700 lang-en">Younger Sibling · Murphy (子墨)</p>
+            <p class="text-[11px] font-bold text-sky-600 lang-ko">동생 · 머피(子墨)</p>
+            <p class="text-xs text-muted mt-0.5 lang-zh">銘傳國小 2 年級（1/20 生日）</p>
+            <p class="text-[11px] text-muted/90 lang-en">Mingchuan Elementary School, Grade 2 (Birthday: Jan 20)</p>
+            <p class="text-[11px] text-muted/90 lang-ko">밍촨(銘傳) 초등학교 2학년 (생일: 1월 20일)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 Home Tour & Family Photos Gallery -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
+        <div>
+          <h3 class="text-lg font-bold text-ink lang-zh">居家環境與全家福</h3>
+          <p class="text-xs font-medium text-muted lang-en sub-text">Home Tour &amp; Family Photos</p>
+          <p class="text-xs font-medium text-muted/90 lang-ko sub-text">집 둘러보기 및 가족 사진</p>
+        </div>
+        <p class="text-[11px] text-sage-dark/80 font-medium">
+          <span class="lang-zh">點擊照片可放大查看</span>
+          <span class="lang-en">Tap any photo to zoom</span>
+          <span class="lang-ko">사진을 눌러 크게 보기</span>
+        </p>
+      </div>
+
+      <div id="home-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 4. Commute Guide to Shih Chien University -->
+    <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-soft border border-sage/10 space-y-5">
+      <div>
+        <h3 class="text-lg font-bold text-ink lang-zh">實踐大學（大直校區）通勤指南</h3>
+        <p class="text-xs font-medium text-muted lang-en sub-text">Daily Commute Guide to Shih Chien University (Taipei Campus)</p>
+        <p class="text-xs font-medium text-muted/90 lang-ko sub-text">실전대학교(다즈 캠퍼스) 통학 가이드</p>
+      </div>
+
+      <div class="bg-cream/70 rounded-2xl p-4 border border-sage/10 space-y-2 text-xs sm:text-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+          <span class="font-bold text-terracotta shrink-0">📍 起點 Origin / 출발:</span>
+          <div>
+            <p class="font-semibold text-ink lang-zh">三總汀州院區附近（台北市中正區汀州路三段40號）</p>
+            <p class="text-xs text-muted lang-en">Near Tri-Service General Hospital Tingzhou Branch (No. 40, Sec. 3, Tingzhou Rd.)</p>
+            <p class="text-xs text-muted/90 lang-ko">삼군총병원 팅저우 분원 근처 (타이베이시 중정구 팅저우로 3단 40호)</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+          <span class="font-bold text-sage-dark shrink-0">🎓 終點 Dest. / 도착:</span>
+          <div>
+            <p class="font-semibold text-ink lang-zh">實踐大學台北校區（台北市中山區大直街70號）</p>
+            <p class="text-xs text-muted lang-en">Shih Chien University Taipei Campus (No. 70, Dazhi St., Zhongshan Dist.)</p>
+            <p class="text-xs text-muted/90 lang-ko">실전대학교 타이베이 캠퍼스 (타이베이시 중산구 다즈제 70호)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline SVG Transit Route Diagram -->
+      <div class="bg-cream/60 rounded-2xl border border-sage/20 overflow-hidden">
+        <div class="bg-sage text-white px-4 py-2 flex items-center justify-between text-xs font-bold">
+          <span>通勤路線圖 Transit Route Map</span>
+          <span class="font-medium opacity-90">約 40–45 分鐘 / ~40–45 mins</span>
+        </div>
+        <div class="p-3 sm:p-4 overflow-x-auto no-scrollbar">
+          <svg viewBox="0 0 680 185" class="w-full min-w-[520px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transit route map from TSGH Tingzhou Branch to Shih Chien University">
+            <!-- Keelung River Decorative Shape -->
+            <path d="M 480 0 Q 515 70 495 185 L 545 185 Q 560 70 520 0 Z" fill="#D5E8F0" opacity="0.6" />
+            <text x="515" y="34" font-size="10" fill="#5A8EA3" font-weight="600" transform="rotate(62 515 34)">基隆河</text>
+
+            <!-- Walk Segment 1: Origin -> G08 -->
+            <line x1="72" y1="130" x2="132" y2="130" stroke="#7A868C" stroke-width="3" stroke-dasharray="5,5" stroke-linecap="round" />
+            <text x="102" y="148" text-anchor="middle" font-size="9.5" fill="#6B7280" font-weight="600">步行 ~6m</text>
+
+            <!-- Green Line: G08 -> G16/BR11 -->
+            <path d="M 132 130 L 188 78 L 316 78" fill="none" stroke="#008659" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="132" cy="130" r="6" fill="#fff" stroke="#008659" stroke-width="3" />
+            <circle cx="164" cy="100" r="4" fill="#fff" stroke="#008659" stroke-width="2.5" />
+            <circle cx="204" cy="78" r="4" fill="#fff" stroke="#008659" stroke-width="2.5" />
+            <circle cx="260" cy="78" r="4" fill="#fff" stroke="#008659" stroke-width="2.5" />
+
+            <!-- Brown Line: G16/BR11 -> BR14 -->
+            <path d="M 316 78 L 456 78 Q 478 78 486 98" fill="none" stroke="#C48C31" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="316" cy="78" r="8" fill="#fff" stroke="#2D3436" stroke-width="3" />
+            <circle cx="372" cy="78" r="4" fill="#fff" stroke="#C48C31" stroke-width="2.5" />
+            <circle cx="424" cy="78" r="4" fill="#fff" stroke="#C48C31" stroke-width="2.5" />
+            <circle cx="486" cy="98" r="6" fill="#fff" stroke="#C48C31" stroke-width="3" />
+
+            <!-- Walk Segment 2: BR14 -> Shih Chien Univ -->
+            <line x1="486" y1="98" x2="562" y2="54" stroke="#7A868C" stroke-width="3" stroke-dasharray="5,5" stroke-linecap="round" />
+            <text x="536" y="88" text-anchor="middle" font-size="9.5" fill="#6B7280" font-weight="600">步行 ~5m</text>
+
+            <!-- Origin Pin -->
+            <circle cx="72" cy="130" r="8" fill="#C86D51" />
+            <circle cx="72" cy="130" r="3" fill="#fff" />
+            <text x="72" y="106" text-anchor="middle" font-size="11" fill="#2D3436" font-weight="700">起點：三總汀州院區</text>
+            <text x="72" y="119" text-anchor="middle" font-size="9" fill="#6B7280">(TSGH Tingzhou)</text>
+
+            <!-- Station Labels -->
+            <text x="132" y="164" text-anchor="middle" font-size="10.5" fill="#2D3436" font-weight="700">台電大樓站</text>
+            <text x="132" y="176" text-anchor="middle" font-size="9" fill="#008659" font-weight="600">Taipower Bldg (G08)</text>
+
+            <text x="204" y="62" text-anchor="middle" font-size="9" fill="#4B5563">中正紀念堂</text>
+            <text x="260" y="62" text-anchor="middle" font-size="9" fill="#4B5563">松江南京</text>
+
+            <!-- Transfer Callout Box -->
+            <rect x="264" y="96" width="108" height="46" rx="8" fill="#fff" stroke="#4A6B5D" stroke-width="1.2" />
+            <text x="318" y="112" text-anchor="middle" font-size="10.5" fill="#2D3436" font-weight="700">南京復興站</text>
+            <text x="318" y="124" text-anchor="middle" font-size="8.5" fill="#6B7280">Nanjing Fuxing (G16/BR11)</text>
+            <text x="318" y="136" text-anchor="middle" font-size="8.5" fill="#4A6B5D" font-weight="600">站內轉乘 Transfer</text>
+
+            <text x="372" y="62" text-anchor="middle" font-size="9" fill="#4B5563">中山國中</text>
+            <text x="424" y="62" text-anchor="middle" font-size="9" fill="#4B5563">松山機場</text>
+
+            <text x="486" y="124" text-anchor="middle" font-size="10.5" fill="#2D3436" font-weight="700">大直站</text>
+            <text x="486" y="136" text-anchor="middle" font-size="9" fill="#C48C31" font-weight="600">Dazhi (BR14) Exit 1</text>
+
+            <!-- Destination Pin -->
+            <circle cx="562" cy="54" r="8" fill="#C86D51" />
+            <circle cx="562" cy="54" r="3" fill="#fff" />
+            <text x="615" y="42" text-anchor="middle" font-size="11" fill="#2D3436" font-weight="700">終點：實踐大學</text>
+            <text x="615" y="55" text-anchor="middle" font-size="9" fill="#6B7280">Shih Chien Univ.</text>
+            <text x="615" y="66" text-anchor="middle" font-size="8.5" fill="#6B7280">(大直校區)</text>
+
+            <!-- Mini Legend -->
+            <g transform="translate(540, 132)">
+              <rect x="0" y="0" width="128" height="44" rx="6" fill="#fff" stroke="#E5E7EB" />
+              <line x1="10" y1="13" x2="26" y2="13" stroke="#008659" stroke-width="3.5" stroke-linecap="round" />
+              <text x="32" y="16" font-size="8.5" fill="#374151">綠線 Green Line</text>
+              <line x1="10" y1="24" x2="26" y2="24" stroke="#C48C31" stroke-width="3.5" stroke-linecap="round" />
+              <text x="32" y="27" font-size="8.5" fill="#374151">棕線 Brown Line</text>
+              <line x1="10" y1="35" x2="26" y2="35" stroke="#7A868C" stroke-width="2" stroke-dasharray="3,3" stroke-linecap="round" />
+              <text x="32" y="38" font-size="8.5" fill="#374151">步行 Walking</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Google Maps Button & EasyCard Reminder -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%89%E8%BB%8D%E7%B8%BD%E9%86%AB%E9%99%A2%E6%B1%80%E5%B7%9E%E9%99%A2%E5%8D%80&destination=%E5%AF%A6%E8%B8%90%E5%A4%A7%E5%AD%B8%E5%8F%B0%E5%8C%97%E6%A0%A1%E5%8D%80&travelmode=transit"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark active:scale-95 transition-all shadow-sm">
+          <span>🗺️</span>
+          <span class="lang-zh">開啟 Google Maps 捷運路線導航</span>
+          <span class="lang-en">Open in Google Maps</span>
+          <span class="lang-ko">Google 지도에서 길찾기</span>
+        </a>
+        <p class="text-[11px] text-muted">
+          <span class="lang-zh">💳 記得隨身攜帶<strong>悠遊卡 (EasyCard)</strong> 搭車</span>
+          <span class="lang-en">💳 Bring your <strong>EasyCard</strong> for MRT &amp; buses</span>
+          <span class="lang-ko">💳 지하철·버스 탑승 시 <strong>이지카드(EasyCard)</strong>를 지참하세요</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. House Info & Quick Reference Accordion (ALL collapsed by default, Curfew first) -->
+    <section class="space-y-3">
+      <div class="px-1">
+        <h3 class="text-lg font-bold text-ink lang-zh">生活資訊卡</h3>
+        <p class="text-xs font-medium text-muted lang-en sub-text">House Info &amp; Quick Reference</p>
+        <p class="text-xs font-medium text-muted/90 lang-ko sub-text">생활 안내 및 집안 규칙</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <!-- 1. Curfew (First item, collapsed by default) -->
+        <div class="accordion-item bg-terracotta-light/40 rounded-2xl shadow-card border border-terracotta/25 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between p-4 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-lg">🕙</span>
+              <div>
+                <h4 class="text-sm font-bold text-terracotta lang-zh">門禁時間</h4>
+                <p class="text-xs font-semibold text-terracotta/90 lang-en">Curfew</p>
+                <p class="text-[11px] font-semibold text-terracotta/85 lang-ko">통금 시간</p>
+              </div>
+            </div>
+            <svg class="accordion-icon w-4 h-4 text-terracotta/70 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-4 pb-4 pt-2 border-t border-terracotta/15 text-xs text-ink/80 space-y-1.5 leading-relaxed">
+              <p class="lang-zh">• <strong>晚上 10:00 前回家</strong>，若有其他安排請先和我們討論。</p>
+              <p class="lang-en sub-text">• <strong>10:00 PM curfew</strong>; please let us know and discuss in advance if you plan to return later.</p>
+              <p class="lang-ko sub-text">• <strong>밤 10시(오후 10:00) 전까지 귀가</strong>해 주세요. 늦게 귀가할 계획이 있다면 미리 말씀해 주시면 됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Trash & Recycling (Collapsed by default) -->
+        <div class="accordion-item bg-white rounded-2xl shadow-card border border-sage/10 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between p-4 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-lg">♻️</span>
+              <div>
+                <h4 class="text-sm font-bold text-ink lang-zh">垃圾分類</h4>
+                <p class="text-xs font-semibold text-sage lang-en">Trash &amp; Recycling</p>
+                <p class="text-[11px] font-semibold text-sage/90 lang-ko">분리수거</p>
+              </div>
+            </div>
+            <svg class="accordion-icon w-4 h-4 text-muted transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-4 pb-4 pt-2 border-t border-sage/10 text-xs text-muted space-y-1.5 leading-relaxed">
+              <p class="lang-zh">• <strong>垃圾需分類，倒垃圾的地方在一樓（地面層）。</strong></p>
+              <p class="lang-en sub-text">• <strong>Please sort your trash and recycling. The disposal area is on the 1st floor (ground floor).</strong></p>
+              <p class="lang-ko sub-text">• <strong>일반 쓰레기와 재활용품을 분리해 주세요. 버리는 곳은 1층입니다.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Laundry (Collapsed by default) -->
+        <div class="accordion-item bg-white rounded-2xl shadow-card border border-sage/10 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between p-4 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-lg">🧺</span>
+              <div>
+                <h4 class="text-sm font-bold text-ink lang-zh">洗衣機</h4>
+                <p class="text-xs font-semibold text-sage lang-en">Laundry</p>
+                <p class="text-[11px] font-semibold text-sage/90 lang-ko">세탁기 이용</p>
+              </div>
+            </div>
+            <svg class="accordion-icon w-4 h-4 text-muted transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-4 pb-4 pt-2 border-t border-sage/10 text-xs text-muted space-y-1.5 leading-relaxed">
+              <p class="lang-zh">• 洗衣機自由使用，如果不介意的話可以跟家人一起洗，或是自己單獨洗也都沒問題。</p>
+              <p class="lang-en sub-text">• Feel free to use the washing machine—you can wash your clothes with the family's laundry or run a separate load on your own.</p>
+              <p class="lang-ko sub-text">• 세탁기는 자유롭게 사용하실 수 있습니다. 괜찮으시다면 가족 빨래와 함께 돌려도 되고, 따로 단독으로 세탁하셔도 괜찮습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Useful Local Apps (Collapsed by default) -->
+        <div class="accordion-item bg-white rounded-2xl shadow-card border border-sage/10 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between p-4 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-lg">📱</span>
+              <div>
+                <h4 class="text-sm font-bold text-ink lang-zh">實用 App</h4>
+                <p class="text-xs font-semibold text-sage lang-en">Useful Local Apps</p>
+                <p class="text-[11px] font-semibold text-sage/90 lang-ko">유용한 현지 앱</p>
+              </div>
+            </div>
+            <svg class="accordion-icon w-4 h-4 text-muted transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-4 pb-4 pt-2 border-t border-sage/10 text-xs text-muted space-y-2 leading-relaxed">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="bg-cream rounded-xl p-2.5">
+                  <p class="font-bold text-ink">台北等公車</p>
+                  <p class="text-[11px] lang-zh">查詢即時公車到站與路線</p>
+                  <p class="text-[11px] lang-en">Taipei Bus Tracker</p>
+                  <p class="text-[11px] lang-ko">실시간 버스 도착·노선 정보</p>
+                </div>
+                <div class="bg-cream rounded-xl p-2.5">
+                  <p class="font-bold text-ink">Google Maps</p>
+                  <p class="text-[11px] lang-zh">導航與公車捷運即時資訊</p>
+                  <p class="text-[11px] lang-en">Navigation &amp; transit info</p>
+                  <p class="text-[11px] lang-ko">길찾기 및 대중교통 정보</p>
+                </div>
+                <div class="bg-cream rounded-xl p-2.5">
+                  <p class="font-bold text-ink">Uber</p>
+                  <p class="text-[11px] lang-zh">叫車與外送都方便</p>
+                  <p class="text-[11px] lang-en">Ride-hailing &amp; delivery</p>
+                  <p class="text-[11px] lang-ko">택시 호출 및 배달 앱</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center pt-4 text-xs text-muted space-y-1">
+      <p class="font-medium text-sage-dark">We're so excited to host you in Taiwan! 대만에서 만나요! 🇹🇼🇰🇷</p>
+      <p>Made with warmth · 2027 Homestay Guide</p>
+    </footer>
+  </main>
+
+  <!-- Event Detail Modal -->
+  <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-date">
+    <div id="modal-backdrop" class="modal-backdrop fixed inset-0 bg-ink/45"></div>
+    <div class="modal-panel relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl border border-sage/10 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 bg-cream border-b border-sage/10">
+        <div>
+          <p id="modal-date" class="text-xs font-bold text-sage uppercase tracking-wider"></p>
+          <p id="modal-weekday" class="text-[11px] text-muted font-medium"></p>
+        </div>
+        <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-full bg-white text-muted hover:text-ink border border-sage/15 flex items-center justify-center transition-colors" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+      <div id="modal-events-container" class="p-5 space-y-4 max-h-[68vh] overflow-y-auto"></div>
+      <div class="px-5 py-3 bg-cream/60 border-t border-sage/10 flex items-center justify-between gap-2">
+        <button id="modal-add-event-btn" type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta/90 active:scale-95 transition-all">
+          <span>＋</span>
+          <span class="lang-zh">新增這天行程</span>
+          <span class="lang-en">Add Event</span>
+          <span class="lang-ko">일정 추가</span>
+        </button>
+        <button id="modal-ok-btn" type="button" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark active:scale-95 transition-all">
+          <span class="lang-zh">關閉</span>
+          <span class="lang-en">Close</span>
+          <span class="lang-ko">닫기</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collaborative Event Editor Modal -->
+  <div id="editor-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div id="editor-backdrop" class="modal-backdrop fixed inset-0 bg-ink/50"></div>
+    <div class="modal-panel relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl border border-sage/10 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 bg-cream border-b border-sage/10">
+        <div>
+          <h3 id="editor-modal-title" class="text-sm font-bold text-ink">
+            <span class="lang-zh">＋ 新增行程</span>
+            <span class="lang-en">Add Event</span>
+            <span class="lang-ko">일정 추가</span>
+          </h3>
+          <p class="text-[11px] text-muted">
+            <span class="lang-zh">儲存後會即時同步給所有人</span>
+            <span class="lang-en">Changes sync instantly</span>
+            <span class="lang-ko">저장 시 즉시 동기화됩니다</span>
+          </p>
+        </div>
+        <button id="editor-close-btn" type="button" class="w-8 h-8 rounded-full bg-white text-muted hover:text-ink border border-sage/15 flex items-center justify-center transition-colors" aria-label="Close editor">
+          ✕
+        </button>
+      </div>
+      <form id="editor-form" class="p-5 space-y-3.5 max-h-[72vh] overflow-y-auto text-xs">
+        <input type="hidden" id="ev-id" />
+        <input type="hidden" id="ev-is-seeded" />
+        <input type="hidden" id="ev-seed-date" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ev-date" class="block font-bold text-ink mb-1">
+              <span class="lang-zh">日期 *</span>
+              <span class="lang-en">Date *</span>
+              <span class="lang-ko">날짜 *</span>
+            </label>
+            <input id="ev-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-sage/20 bg-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/40" />
+          </div>
+          <div>
+            <label for="ev-color" class="block font-bold text-ink mb-1">
+              <span class="lang-zh">成員分類 *</span>
+              <span class="lang-en">Member *</span>
+              <span class="lang-ko">구성원 *</span>
+            </label>
+            <select id="ev-color" class="w-full px-3 py-2 rounded-xl border border-sage/20 bg-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/40">
+              <option value="purple">🟣 Lynn（紫色）</option>
+              <option value="yellow">🟡 千凜 Benjamin（黃色）</option>
+              <option value="blue">🔵 子墨 Murphy（藍色）</option>
+              <option value="green">🟢 全家 / 共同 Family（綠色）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="ev-start" class="block font-bold text-ink mb-1">
+              <span class="lang-zh">開始時間（可留空）</span>
+              <span class="lang-en">Start Time</span>
+              <span class="lang-ko">시작 시간</span>
+            </label>
+            <input id="ev-start" type="time" class="w-full px-3 py-2 rounded-xl border border-sage/20 bg-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/40" />
+          </div>
+          <div>
+            <label for="ev-end" class="block font-bold text-ink mb-1">
+              <span class="lang-zh">結束時間（可留空）</span>
+              <span class="lang-en">End Time</span>
+              <span class="lang-ko">종료 시간</span>
+            </label>
+            <input id="ev-end" type="time" class="w-full px-3 py-2 rounded-xl border border-sage/20 bg-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/40" />
+          </div>
+        </div>
+
+        <div>
+          <label for="ev-zh" class="block font-bold text-ink mb-1">
+            <span class="lang-zh">中文標題 *</span>
+            <span class="lang-en">Title (Chinese) *</span>
+            <span class="lang-ko">중국어 제목 *</span>
+          </label>
+          <input id="ev-zh" type="text" required placeholder="例如：一起吃鼎泰豐" class="w-full px-3 py-2 rounded-xl border border-sage/20 bg-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/40" />
+        </div>
+
+        <div>
+          <label for="ev-en" class="block font-bold text-ink mb-1">
+            <span class="lang-zh">英文標題（選填）</span>
+            <span class="lang-en">Title (English)</span>
+            <span class="lang-ko">영어 제목</span>
+          </label>
+          <input id="ev-en" type="text" placeholder="e.g., Dinner at Din Tai Fung" class="w-full px-3 py-2 rounded-xl border border-sage/20 bg-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/40" />
+        </div>
+
+        <div>
+          <label for="ev-ko" class="block font-bold text-ink mb-1">
+            <span class="lang-zh">韓文標題（選填）</span>
+            <span class="lang-en">Title (Korean)</span>
+            <span class="lang-ko">한국어 제목</span>
+          </label>
+          <input id="ev-ko" type="text" placeholder="예: 딘타이펑 저녁 식사" class="w-full px-3 py-2 rounded-xl border border-sage/20 bg-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/40" />
+        </div>
+
+        <div>
+          <label for="ev-notes" class="block font-bold text-ink mb-1">
+            <span class="lang-zh">備註（選填）</span>
+            <span class="lang-en">Notes / Memo</span>
+            <span class="lang-ko">메모</span>
+          </label>
+          <textarea id="ev-notes" rows="2" placeholder="集合地點、注意事項..." class="w-full px-3 py-2 rounded-xl border border-sage/20 bg-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+        </div>
+
+        <p id="editor-error" class="hidden text-terracotta font-semibold"></p>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="editor-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-sage/20 text-muted font-semibold hover:text-ink transition-all">
+            <span class="lang-zh">取消</span>
+            <span class="lang-en">Cancel</span>
+            <span class="lang-ko">취소</span>
+          </button>
+          <button id="editor-save-btn" type="submit" class="px-5 py-2 rounded-xl bg-sage text-white font-semibold hover:bg-sage-dark active:scale-95 transition-all">
+            <span class="lang-zh">儲存</span>
+            <span class="lang-en">Save</span>
+            <span class="lang-ko">저장</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal (No browser confirm/alert) -->
+  <div id="confirm-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="confirm-backdrop" class="modal-backdrop fixed inset-0 bg-ink/50"></div>
+    <div class="modal-panel relative z-10 w-full max-w-xs bg-white rounded-3xl shadow-2xl border border-sage/10 p-5 text-center space-y-4">
+      <div class="w-11 h-11 rounded-full bg-terracotta-light text-terracotta flex items-center justify-center text-xl mx-auto">🗑️</div>
+      <div class="space-y-1">
+        <h4 class="text-sm font-bold text-ink">
+          <span class="lang-zh">確定要刪除這個行程嗎？</span>
+          <span class="lang-en">Delete this event?</span>
+          <span class="lang-ko">이 일정을 삭제할까요?</span>
+        </h4>
+        <p id="confirm-event-name" class="text-xs text-muted font-medium truncate px-2"></p>
+      </div>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button id="confirm-cancel-btn" type="button" class="flex-1 px-4 py-2 rounded-xl border border-sage/20 text-xs font-semibold text-muted hover:text-ink transition-all">
+          <span class="lang-zh">取消</span>
+          <span class="lang-en">Cancel</span>
+          <span class="lang-ko">취소</span>
+        </button>
+        <button id="confirm-delete-btn" type="button" class="flex-1 px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta/90 active:scale-95 transition-all">
+          <span class="lang-zh">確定刪除</span>
+          <span class="lang-en">Delete</span>
+          <span class="lang-ko">삭제</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div id="lightbox-backdrop" class="modal-backdrop fixed inset-0 bg-ink/80 backdrop-blur-sm"></div>
+    <div class="modal-panel relative z-10 w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/10">
+      <button id="lightbox-close-btn" type="button" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-ink/60 hover:bg-ink/85 text-white flex items-center justify-center text-sm transition-colors" aria-label="Close photo preview">
+        ✕
+      </button>
+      <div class="bg-cream/90 flex items-center justify-center max-h-[65vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="w-full h-auto max-h-[65vh] object-contain" />
+        <div id="lightbox-fallback" class="hidden flex-col items-center justify-center gap-2 py-16 px-6 text-center text-muted">
+          <span class="text-4xl">🖼️</span>
+          <p class="text-sm font-bold text-ink" id="lightbox-fallback-file"></p>
+          <p class="text-xs lang-zh">請將此照片檔案放在與 index.html 相同的資料夾中即可顯示。</p>
+          <p class="text-xs lang-en">Place this image file in the same folder as index.html to display it.</p>
+          <p class="text-xs lang-ko">이 이미지 파일을 index.html과 같은 폴더에 넣어 주세요.</p>
+        </div>
+      </div>
+      <div class="p-5 space-y-1.5 border-t border-sage/10 bg-white">
+        <div id="lightbox-title">
+          <h4 id="lightbox-title-zh" class="text-base font-bold text-ink lang-zh"></h4>
+          <p id="lightbox-title-en" class="text-sm font-semibold text-sage-dark lang-en"></p>
+          <p id="lightbox-title-ko" class="text-sm font-semibold text-sage lang-ko"></p>
+        </div>
+        <div class="pt-0.5 space-y-1">
+          <p id="lightbox-caption-zh" class="text-xs sm:text-sm text-muted leading-relaxed lang-zh"></p>
+          <p id="lightbox-caption-en" class="text-xs text-muted/90 leading-relaxed lang-en sub-text"></p>
+          <p id="lightbox-caption-ko" class="text-xs text-muted/90 leading-relaxed lang-ko sub-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Collaborative Logic (Firestore Real-time Sync) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'homestay-2027-guide';
+    const syncBadge = document.getElementById('sync-status-badge');
+
+    // Expose live collaborative state & handlers onto window so the main script can render smoothly
+    window.homestayCollab = {
+      ready: false,
+      docs: [],
+      db: null,
+      user: null,
+      collectionRef: null,
+      setBadge(mode) {
+        if (!syncBadge) return;
+        if (mode === 'live') {
+          syncBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80';
+          syncBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span class="lang-zh">☁️ 雲端即時共編中</span><span class="lang-en">Live Sync</span><span class="lang-ko">실시간 동기화</span>';
+        } else if (mode === 'saving') {
+          syncBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200/80';
+          syncBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span class="lang-zh">儲存中...</span><span class="lang-en">Saving...</span><span class="lang-ko">저장 중...</span>';
+        } else {
+          syncBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200';
+          syncBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span class="lang-zh">離線預覽模式</span><span class="lang-en">Offline Preview</span><span class="lang-ko">오프라인 모드</span>';
+        }
+      },
+      async saveEvent(payload) {
+        if (!this.ready || !this.collectionRef || !this.user) {
+          // Graceful fallback in memory if Firebase config isn't provided
+          if (typeof window.applyLocalEventFallback === 'function') {
+            window.applyLocalEventFallback('save', payload);
+          }
+          return;
+        }
+        this.setBadge('saving');
+        const id = payload.id || `ev_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const ref = doc(this.collectionRef, id);
+        await setDoc(ref, {
+          ...payload,
+          id,
+          updatedAt: Date.now(),
+        });
+        this.setBadge('live');
+      },
+      async removeEvent(id, isDeletedOverride = false, meta = {}) {
+        if (!this.ready || !this.collectionRef || !this.user) {
+          if (typeof window.applyLocalEventFallback === 'function') {
+            window.applyLocalEventFallback('delete', { id, isDeletedOverride, ...meta });
+          }
+          return;
+        }
+        this.setBadge('saving');
+        const ref = doc(this.collectionRef, id);
+        if (isDeletedOverride) {
+          await setDoc(ref, {
+            id,
+            deleted: true,
+            date: meta.date || '',
+            updatedAt: Date.now(),
+          });
+        } else {
+          await deleteDoc(ref);
+        }
+        this.setBadge('live');
+      }
+    };
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          window.homestayCollab.setBadge('offline');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // RULE 3: Auth before queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) {
+          window.homestayCollab.setBadge('offline');
+          return;
+        }
+
+        // RULE 1: Strict public collaborative path
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'homestay_events_2027');
+        window.homestayCollab.db = db;
+        window.homestayCollab.user = user;
+        window.homestayCollab.collectionRef = colRef;
+        window.homestayCollab.ready = true;
+        window.homestayCollab.setBadge('live');
+
+        // RULE 2: Simple collection query, filter/sort in memory
+        onSnapshot(colRef, (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          window.homestayCollab.docs = items;
+          if (typeof window.onCollabDocsUpdated === 'function') {
+            window.onCollabDocsUpdated(items);
+          }
+        }, (err) => {
+          console.error('Firestore snapshot error:', err);
+          window.homestayCollab.setBadge('offline');
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        window.homestayCollab.setBadge('offline');
+      }
+    }
+
+    initFirebase();
+  </script>
+
+  <script>
+    // --- Utility ---
+    function pad(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    // --- 1. Language Switcher ---
+    const langButtons = document.querySelectorAll('.lang-btn');
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.dataset.setLang;
+        document.body.setAttribute('data-lang', targetLang);
+
+        langButtons.forEach((b) => {
+          if (b === btn) {
+            b.classList.add('bg-sage', 'text-white');
+            b.classList.remove('text-muted', 'hover:text-ink');
+          } else {
+            b.classList.remove('bg-sage', 'text-white');
+            b.classList.add('text-muted', 'hover:text-ink');
+          }
+        });
+      });
+    });
+
+    // --- 2. Calendar Metadata & Data (Real 2027 Alignment: Jan 1=Fri, Feb 1=Mon, Mar 1=Mon) ---
+    const monthsMeta = [
+      { year: 2027, month: 0, days: 31 },
+      { year: 2027, month: 1, days: 28 },
+      { year: 2027, month: 2, days: 31 },
+    ];
+
+    const weekdayNames = [
+      { en: 'Sunday', zh: '星期日', ko: '일요일' },
+      { en: 'Monday', zh: '星期一', ko: '월요일' },
+      { en: 'Tuesday', zh: '星期二', ko: '화요일' },
+      { en: 'Wednesday', zh: '星期三', ko: '수요일' },
+      { en: 'Thursday', zh: '星期四', ko: '목요일' },
+      { en: 'Friday', zh: '星期五', ko: '금요일' },
+      { en: 'Saturday', zh: '星期六', ko: '토요일' },
+    ];
+
+    const calendarEvents = {};
+    function addEvent(dateStr, ev) {
+      if (!calendarEvents[dateStr]) calendarEvents[dateStr] = [];
+      // Prevent duplicate events with the same title on the same day
+      const exists = calendarEvents[dateStr].some((e) => e.titleZh === ev.titleZh);
+      if (!exists) {
+        calendarEvents[dateStr].push(ev);
+      }
+    }
+
+    // Color categories: purple = Lynn, yellow = Benjamin (千凜), blue = Murphy (子墨)
+    const familySchedules = {
+      '2027-01-15': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '20:00–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '22:00–23:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-16': [
+        { time: '10:50–12:20', color: 'blue',   zh: '子墨 圍棋', en: 'Murphy: Go Class' },
+        { time: '11:10–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動', en: 'Benjamin: Cloud Gate Dance' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-17': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '10:30–12:00', color: 'blue',   zh: '子墨 曇花跆拳道', en: 'Murphy: Taekwondo' },
+        { time: '12:30–15:30', color: 'yellow', zh: '千凜 東門院內賽', en: 'Benjamin: Go Tournament' },
+        { time: '12:30–15:30', color: 'blue',   zh: '子墨 東門院內賽', en: 'Murphy: Go Tournament' },
+      ],
+      '2027-01-18': [
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-19': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-20': [
+        { time: 'All day',     color: 'yellow', zh: '千凜 休業式', en: 'Benjamin: Last Day of School' },
+        { time: 'All day',     color: 'blue',   zh: '子墨 休業式', en: 'Murphy: Last Day of School' },
+        { time: '16:30–18:00', color: 'blue',   zh: '子墨 曇花跆拳道（特訓）', en: 'Murphy: Taekwondo (Special)' },
+        { time: '18:00–19:00', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '21:00–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-21': [
+        { time: '10:00–11:40', color: 'yellow', zh: '千凜 線上動物世界地圖', en: 'Benjamin: Online Animal World Map' },
+        { time: '10:00–11:40', color: 'blue',   zh: '子墨 線上動物世界地圖', en: 'Murphy: Online Animal World Map' },
+        { time: '12:10–13:10', color: 'purple', zh: 'Lynn 台科大拳擊有氧', en: 'Lynn: Kickboxing (NTUST)' },
+        { time: '13:00–17:00', color: 'yellow', zh: '千凜 圍棋課', en: 'Benjamin: Go Class' },
+        { time: '20:00–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-22': [
+        { time: '10:00–11:40', color: 'yellow', zh: '千凜 線上動物世界地圖', en: 'Benjamin: Online Animal World Map' },
+        { time: '10:00–11:40', color: 'blue',   zh: '子墨 線上動物世界地圖', en: 'Murphy: Online Animal World Map' },
+        { time: '13:00–17:00', color: 'yellow', zh: '千凜 圍棋課', en: 'Benjamin: Go Class' },
+        { time: '18:30–19:30', color: 'blue',   zh: '子墨 雲門律動（補課）', en: 'Murphy: Dance (Make-up)' },
+        { time: '20:00–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-23': [
+        { time: '09:30–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動', en: 'Benjamin: Cloud Gate Dance' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-24': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-25': [
+        { time: '08:00–17:30', color: 'blue',   zh: '子墨 足球隊寒訓', en: 'Murphy: Soccer Winter Camp' },
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '13:00–17:00', color: 'yellow', zh: '千凜 圍棋課', en: 'Benjamin: Go Class' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-26': [
+        { time: '08:00–17:30', color: 'blue',   zh: '子墨 足球隊寒訓', en: 'Murphy: Soccer Winter Camp' },
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '13:00–17:00', color: 'yellow', zh: '千凜 圍棋課', en: 'Benjamin: Go Class' },
+        { time: '14:00–15:30', color: 'purple', zh: 'Lynn 雲門大人的律動課', en: 'Lynn: Cloud Gate Adult Dance' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-27': [
+        { time: '08:00–17:30', color: 'blue',   zh: '子墨 足球隊寒訓', en: 'Murphy: Soccer Winter Camp' },
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '13:00–17:00', color: 'yellow', zh: '千凜 圍棋課', en: 'Benjamin: Go Class' },
+        { time: '16:30–18:00', color: 'blue',   zh: '子墨 曇花跆拳道（特訓）', en: 'Murphy: Taekwondo (Special)' },
+        { time: '18:00–19:00', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-28': [
+        { time: '08:00–17:30', color: 'blue',   zh: '子墨 足球隊寒訓', en: 'Murphy: Soccer Winter Camp' },
+        { time: '12:10–13:10', color: 'purple', zh: 'Lynn 台科大拳擊有氧', en: 'Lynn: Kickboxing (NTUST)' },
+        { time: '13:00–17:00', color: 'yellow', zh: '千凜 圍棋課', en: 'Benjamin: Go Class' },
+        { time: '21:00–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-29': [
+        { time: '08:00–17:30', color: 'blue',   zh: '子墨 足球隊寒訓', en: 'Murphy: Soccer Winter Camp' },
+        { time: '13:00–17:00', color: 'yellow', zh: '千凜 圍棋課', en: 'Benjamin: Go Class' },
+        { time: '20:00–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-30': [
+        { time: '09:00–11:00', color: 'yellow', zh: '千凜 鋼琴課', en: 'Benjamin: Piano Class' },
+        { time: '09:00–11:00', color: 'blue',   zh: '子墨 鋼琴課', en: 'Murphy: Piano Class' },
+        { time: '09:30–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動', en: 'Benjamin: Cloud Gate Dance' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-01-31': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-01': [
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '14:15–15:15', color: 'yellow', zh: '千凜 游泳寒假密集班', en: 'Benjamin: Swimming Camp' },
+        { time: '14:15–15:15', color: 'blue',   zh: '子墨 游泳寒假密集班', en: 'Murphy: Swimming Camp' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-02': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '14:15–15:15', color: 'yellow', zh: '千凜 游泳寒假密集班', en: 'Benjamin: Swimming Camp' },
+        { time: '14:15–15:15', color: 'blue',   zh: '子墨 游泳寒假密集班', en: 'Murphy: Swimming Camp' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-03': [
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '14:15–15:15', color: 'yellow', zh: '千凜 游泳寒假密集班', en: 'Benjamin: Swimming Camp' },
+        { time: '14:15–15:15', color: 'blue',   zh: '子墨 游泳寒假密集班', en: 'Murphy: Swimming Camp' },
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-04': [
+        { time: 'All day', color: 'yellow', zh: '農曆春節連假', en: 'Lunar New Year Holiday' },
+      ],
+      '2027-02-05': [
+        { time: 'All day', color: 'yellow', zh: '除夕圍爐', en: "Lunar New Year's Eve" },
+      ],
+      '2027-02-06': [
+        { time: 'All day', color: 'yellow', zh: '大年初一', en: "Lunar New Year's Day" },
+      ],
+      '2027-02-07': [
+        { time: 'All day', color: 'yellow', zh: '農曆春節連假（初二）', en: 'Lunar New Year Holiday' },
+      ],
+      '2027-02-08': [
+        { time: 'All day',     color: 'yellow', zh: '農曆春節連假（初三）', en: 'Lunar New Year Holiday' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-09': [
+        { time: 'All day',     color: 'yellow', zh: '春節連假補假（初四）', en: 'Day off for Lunar New Year' },
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-10': [
+        { time: 'All day',     color: 'yellow', zh: '春節連假補假（初五）', en: 'Day off for Lunar New Year' },
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-11': [
+        { time: '19:00–20:30', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '19:00–20:30', color: 'blue',   zh: '子墨 東門圍棋弈廳', en: 'Murphy: Go Class (Dongmen)' },
+        { time: '21:00–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-12': [
+        { time: '20:00–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-13': [
+        { time: '09:30–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動', en: 'Benjamin: Cloud Gate Dance' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-14': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-15': [
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-16': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '14:00–15:30', color: 'purple', zh: 'Lynn 雲門大人的律動課', en: 'Lynn: Cloud Gate Adult Dance' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-17': [
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '16:30–18:00', color: 'blue',   zh: '子墨 曇花跆拳道（特訓）', en: 'Murphy: Taekwondo (Special Training)' },
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-18': [
+        { time: '19:00–20:30', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '19:00–20:30', color: 'blue',   zh: '子墨 東門圍棋弈廳', en: 'Murphy: Go Class (Dongmen)' },
+        { time: '21:00–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-19': [
+        { time: '20:00–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-20': [
+        { time: '09:30–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動', en: 'Benjamin: Cloud Gate Dance' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-21': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-22': [
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-23': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '14:00–15:30', color: 'purple', zh: 'Lynn 雲門大人的律動課', en: 'Lynn: Cloud Gate Adult Dance' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-24': [
+        { time: '10:00–10:50', color: 'purple', zh: 'Lynn 線上 N5 日語會話', en: 'Lynn: Online N5 Japanese' },
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-25': [
+        { time: '19:00–20:30', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '19:00–20:30', color: 'blue',   zh: '子墨 東門圍棋弈廳', en: 'Murphy: Go Class (Dongmen)' },
+        { time: '21:00–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-26': [
+        { time: '18:30–20:30', color: 'blue',   zh: '子墨 足球晚練 (1/12)', en: 'Murphy: Soccer Evening Practice (1/12)' },
+        { time: '20:00–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-27': [
+        { time: '09:30–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動', en: 'Benjamin: Cloud Gate Dance' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-02-28': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-01': [
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-02': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '14:00–15:30', color: 'purple', zh: 'Lynn 雲門大人的律動課', en: 'Lynn: Cloud Gate Adult Dance' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-03': [
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-04': [
+        { time: '19:00–20:30', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '19:00–20:30', color: 'blue',   zh: '子墨 東門圍棋弈廳', en: 'Murphy: Go Class (Dongmen)' },
+        { time: '21:00–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-05': [
+        { time: '18:30–20:30', color: 'blue',   zh: '子墨 足球晚練 (2/12)', en: 'Murphy: Soccer Evening Practice (2/12)' },
+        { time: '20:00–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-06': [
+        { time: '09:30–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動（排練）', en: 'Benjamin: Cloud Gate Dance (Rehearsal)' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '22:00–23:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-07': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-08': [
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-09': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-10': [
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-11': [
+        { time: '19:00–20:30', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '19:00–20:30', color: 'blue',   zh: '子墨 東門圍棋弈廳', en: 'Murphy: Go Class (Dongmen)' },
+        { time: '21:00–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-12': [
+        { time: '18:30–20:30', color: 'blue',   zh: '子墨 足球晚練 (3/12)', en: 'Murphy: Soccer Evening Practice (3/12)' },
+        { time: '20:00–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-13': [
+        { time: '09:30–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動（不要請假・呈現）', en: 'Benjamin: Cloud Gate Dance (Presentation)' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '22:00–23:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-14': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-15': [
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-16': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '20:30–22:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-17': [
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-18': [
+        { time: '19:00–20:30', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '19:00–20:30', color: 'blue',   zh: '子墨 東門圍棋弈廳', en: 'Murphy: Go Class (Dongmen)' },
+        { time: '21:50–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-19': [
+        { time: '18:30–20:30', color: 'blue',   zh: '子墨 足球晚練 (4/12)', en: 'Murphy: Soccer Evening Practice (4/12)' },
+        { time: '20:00–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-20': [
+        { time: '11:10–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '12:50–14:20', color: 'yellow', zh: '千凜 雲門律動', en: 'Benjamin: Cloud Gate Dance' },
+        { time: '15:30–16:30', color: 'blue',   zh: '子墨 雲門律動', en: 'Murphy: Cloud Gate Dance' },
+        { time: '22:00–23:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-21': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-22': [
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-23': [
+        { time: '11:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '20:30–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-24': [
+        { time: '20:30–22:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-25': [
+        { time: '19:00–20:30', color: 'yellow', zh: '千凜 東門圍棋弈廳', en: 'Benjamin: Go Class (Dongmen)' },
+        { time: '19:00–20:30', color: 'blue',   zh: '子墨 東門圍棋弈廳', en: 'Murphy: Go Class (Dongmen)' },
+        { time: '21:50–22:50', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-26': [
+        { time: '18:30–20:30', color: 'blue',   zh: '子墨 足球晚練 (5/12)', en: 'Murphy: Soccer Evening Practice (5/12)' },
+        { time: '20:00–21:30', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-27': [
+        { time: '11:10–12:40', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+        { time: '22:00–23:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+      '2027-03-28': [
+        { time: '09:00–12:00', color: 'purple', zh: 'Lynn 教課', en: 'Lynn Teaching' },
+      ],
+    };
+
+    const scheduleColorMap = {
+      purple: 'bg-purple-50 border-purple-200 text-purple-900',
+      yellow: 'bg-amber-50 border-amber-200 text-amber-900',
+      blue:   'bg-sky-50 border-sky-200 text-sky-900',
+      green:  'bg-emerald-50 border-emerald-200 text-emerald-900',
+    };
+    // --- 3. Collaborative Merge State, Calendar Rendering & Modals ---
+    const calendarGrid = document.getElementById('calendar-grid');
+    const monthTabs = document.querySelectorAll('.month-tab');
+    const toggleDetailsBtn = document.getElementById('toggle-details-btn');
+    const toggleDetailsIcon = document.getElementById('toggle-details-icon');
+    const toggleDetailsLabel = document.getElementById('toggle-details-label');
+    const headerAddEventBtn = document.getElementById('header-add-event-btn');
+
+    const modal = document.getElementById('event-modal');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalOkBtn = document.getElementById('modal-ok-btn');
+    const modalAddEventBtn = document.getElementById('modal-add-event-btn');
+    const modalDate = document.getElementById('modal-date');
+    const modalWeekday = document.getElementById('modal-weekday');
+    const modalEventsContainer = document.getElementById('modal-events-container');
+
+    // Editor Modal elements
+    const editorModal = document.getElementById('editor-modal');
+    const editorBackdrop = document.getElementById('editor-backdrop');
+    const editorCloseBtn = document.getElementById('editor-close-btn');
+    const editorCancelBtn = document.getElementById('editor-cancel-btn');
+    const editorModalTitle = document.getElementById('editor-modal-title');
+    const editorForm = document.getElementById('editor-form');
+    const editorError = document.getElementById('editor-error');
+    const evIdInput = document.getElementById('ev-id');
+    const evIsSeededInput = document.getElementById('ev-is-seeded');
+    const evSeedDateInput = document.getElementById('ev-seed-date');
+    const evDateInput = document.getElementById('ev-date');
+    const evColorInput = document.getElementById('ev-color');
+    const evStartInput = document.getElementById('ev-start');
+    const evEndInput = document.getElementById('ev-end');
+    const evZhInput = document.getElementById('ev-zh');
+    const evEnInput = document.getElementById('ev-en');
+    const evKoInput = document.getElementById('ev-ko');
+    const evNotesInput = document.getElementById('ev-notes');
+
+    // Delete Confirm Modal elements
+    const confirmModal = document.getElementById('confirm-modal');
+    const confirmBackdrop = document.getElementById('confirm-backdrop');
+    const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+    const confirmEventName = document.getElementById('confirm-event-name');
+
+    let currentMonthIdx = 0;
+    let showDailyDetails = true; // DEFAULT: EXPANDED
+    let activeModalDateStr = null;
+    let pendingDeleteTarget = null;
+    let collabOverrides = {}; // id -> Firestore doc
+
+    // Build merged events & schedules for a specific date
+    function getMergedDayData(dateStr) {
+      const baseEvents = (calendarEvents[dateStr] || []).map((ev, idx) => ({
+        ...ev,
+        id: `seed_ev_${dateStr}_${idx}`,
+        isSeeded: true,
+        date: dateStr,
+        type: 'banner',
+      }));
+
+      const baseSchedules = (familySchedules[dateStr] || []).map((item, idx) => ({
+        ...item,
+        id: `seed_sch_${dateStr}_${idx}`,
+        isSeeded: true,
+        date: dateStr,
+        type: 'schedule',
+        titleZh: item.zh,
+        titleEn: item.en,
+        titleKo: item.ko || '',
+        notes: item.notes || '',
+      }));
+
+      const finalEvents = [];
+      const finalSchedules = [];
+
+      // Apply overrides/deletions to seeded banners
+      baseEvents.forEach((ev) => {
+        const ov = collabOverrides[ev.id];
+        if (ov && ov.deleted) return;
+        if (ov) {
+          finalEvents.push({
+            ...ev,
+            ...ov,
+            pillZh: ov.titleZh || ev.pillZh,
+            pillEn: ov.titleEn || ov.titleZh || ev.pillEn,
+            descZh: ov.notes !== undefined ? ov.notes : ev.descZh,
+            descEn: ov.notes !== undefined ? ov.notes : ev.descEn,
+          });
+        } else {
+          finalEvents.push(ev);
+        }
+      });
+
+      // Apply overrides/deletions to seeded schedules
+      baseSchedules.forEach((item) => {
+        const ov = collabOverrides[item.id];
+        if (ov && ov.deleted) return;
+        if (ov) {
+          finalSchedules.push({
+            ...item,
+            ...ov,
+            zh: ov.titleZh || item.zh,
+            en: ov.titleEn || ov.titleZh || item.en,
+            ko: ov.titleKo || item.ko || '',
+            time: ov.time || item.time,
+            color: ov.color || item.color,
+          });
+        } else {
+          finalSchedules.push(item);
+        }
+      });
+
+      // Add custom Firestore-added events for this date
+      Object.values(collabOverrides).forEach((docItem) => {
+        if (!docItem || docItem.deleted) return;
+        if (docItem.date !== dateStr) return;
+        if (docItem.id && docItem.id.startsWith('seed_')) return;
+        finalSchedules.push({
+          id: docItem.id,
+          isSeeded: false,
+          date: docItem.date,
+          time: docItem.time || 'All day',
+          startTime: docItem.startTime || '',
+          endTime: docItem.endTime || '',
+          color: docItem.color || 'green',
+          zh: docItem.titleZh || '',
+          en: docItem.titleEn || docItem.titleZh || '',
+          ko: docItem.titleKo || '',
+          titleZh: docItem.titleZh || '',
+          titleEn: docItem.titleEn || '',
+          titleKo: docItem.titleKo || '',
+          notes: docItem.notes || '',
+        });
+      });
+
+      // Sort schedules chronologically (All day first, then HH:MM)
+      finalSchedules.sort((a, b) => {
+        const ta = (!a.time || a.time === 'All day') ? '00:00' : a.time.slice(0, 5);
+        const tb = (!b.time || b.time === 'All day') ? '00:00' : b.time.slice(0, 5);
+        return ta.localeCompare(tb);
+      });
+
+      return { events: finalEvents, schedules: finalSchedules };
+    }
+
+    // Receive real-time updates from Firebase module
+    window.onCollabDocsUpdated = function (docs) {
+      collabOverrides = {};
+      docs.forEach((d) => {
+        if (d.id) collabOverrides[d.id] = d;
+      });
+      renderCalendar(currentMonthIdx);
+      if (activeModalDateStr && !modal.classList.contains('hidden')) {
+        const parts = activeModalDateStr.split('-').map(Number);
+        openModal(activeModalDateStr, parts[0], parts[1] - 1, parts[2]);
+      }
+    };
+
+    // Offline preview fallback
+    window.applyLocalEventFallback = function (action, payload) {
+      if (action === 'save') {
+        const id = payload.id || `local_${Date.now()}`;
+        collabOverrides[id] = { ...payload, id };
+      } else if (action === 'delete') {
+        if (payload.isDeletedOverride) {
+          collabOverrides[payload.id] = { id: payload.id, deleted: true, date: payload.date || '' };
+        } else {
+          delete collabOverrides[payload.id];
+        }
+      }
+      renderCalendar(currentMonthIdx);
+      if (activeModalDateStr && !modal.classList.contains('hidden')) {
+        const parts = activeModalDateStr.split('-').map(Number);
+        openModal(activeModalDateStr, parts[0], parts[1] - 1, parts[2]);
+      }
+    };
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex', 'modal-open');
+      activeModalDateStr = null;
+    }
+
+    function closeEditor() {
+      editorModal.classList.add('hidden');
+      editorModal.classList.remove('flex', 'modal-open');
+      editorError.classList.add('hidden');
+    }
+
+    function closeConfirm() {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex', 'modal-open');
+      pendingDeleteTarget = null;
+    }
+
+    function openEditorForNew(defaultDateStr) {
+      evIdInput.value = '';
+      evIsSeededInput.value = 'false';
+      evSeedDateInput.value = '';
+      evDateInput.value = defaultDateStr || activeModalDateStr || '2027-01-15';
+      evColorInput.value = 'green';
+      evStartInput.value = '';
+      evEndInput.value = '';
+      evZhInput.value = '';
+      evEnInput.value = '';
+      evKoInput.value = '';
+      evNotesInput.value = '';
+      editorError.classList.add('hidden');
+      editorModalTitle.innerHTML = '<span class="lang-zh">＋ 新增行程</span><span class="lang-en">Add Event</span><span class="lang-ko">일정 추가</span>';
+      editorModal.classList.remove('hidden');
+      editorModal.classList.add('flex', 'modal-open');
+    }
+
+    function openEditorForEdit(item) {
+      evIdInput.value = item.id;
+      evIsSeededInput.value = item.isSeeded ? 'true' : 'false';
+      evSeedDateInput.value = item.date || activeModalDateStr || '';
+      evDateInput.value = item.date || activeModalDateStr || '2027-01-15';
+      evColorInput.value = item.color || (item.type === 'banner' ? 'green' : 'purple');
+
+      let st = item.startTime || '';
+      let et = item.endTime || '';
+      if (!st && item.time && item.time !== 'All day' && item.time.includes('–')) {
+        const parts = item.time.split('–');
+        st = (parts[0] || '').trim();
+        et = (parts[1] || '').trim();
+      }
+      evStartInput.value = st;
+      evEndInput.value = et;
+      evZhInput.value = item.titleZh || item.zh || '';
+      evEnInput.value = item.titleEn || item.en || '';
+      evKoInput.value = item.titleKo || item.ko || '';
+      evNotesInput.value = item.notes || item.descZh || '';
+      editorError.classList.add('hidden');
+      editorModalTitle.innerHTML = '<span class="lang-zh">✏️ 編輯行程</span><span class="lang-en">Edit Event</span><span class="lang-ko">일정 수정</span>';
+      editorModal.classList.remove('hidden');
+      editorModal.classList.add('flex', 'modal-open');
+    }
+
+    function openDeleteConfirm(item) {
+      pendingDeleteTarget = item;
+      confirmEventName.textContent = item.titleZh || item.zh || '';
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex', 'modal-open');
+    }
+
+    modalBackdrop.addEventListener('click', closeModal);
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalOkBtn.addEventListener('click', closeModal);
+    modalAddEventBtn.addEventListener('click', () => openEditorForNew(activeModalDateStr));
+    headerAddEventBtn.addEventListener('click', () => openEditorForNew('2027-01-15'));
+
+    editorBackdrop.addEventListener('click', closeEditor);
+    editorCancelBtn.addEventListener('click', closeEditor);
+    editorCloseBtn.addEventListener('click', closeEditor);
+
+    confirmBackdrop.addEventListener('click', closeConfirm);
+    confirmCancelBtn.addEventListener('click', closeConfirm);
+    confirmDeleteBtn.addEventListener('click', async () => {
+      if (!pendingDeleteTarget) return;
+      const target = pendingDeleteTarget;
+      closeConfirm();
+      if (window.homestayCollab) {
+        await window.homestayCollab.removeEvent(target.id, target.isSeeded, { date: target.date });
+      }
+    });
+
+    editorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const zh = evZhInput.value.trim();
+      const dateVal = evDateInput.value;
+      if (!zh || !dateVal) {
+        editorError.textContent = '請填寫日期與中文標題 / Please enter date and title.';
+        editorError.classList.remove('hidden');
+        return;
+      }
+
+      const startVal = evStartInput.value.trim();
+      const endVal = evEndInput.value.trim();
+      let timeStr = 'All day';
+      if (startVal && endVal) timeStr = `${startVal}–${endVal}`;
+      else if (startVal) timeStr = startVal;
+
+      const payload = {
+        id: evIdInput.value || undefined,
+        date: dateVal,
+        color: evColorInput.value || 'green',
+        startTime: startVal,
+        endTime: endVal,
+        time: timeStr,
+        titleZh: zh,
+        titleEn: evEnInput.value.trim(),
+        titleKo: evKoInput.value.trim(),
+        notes: evNotesInput.value.trim(),
+      };
+
+      try {
+        if (window.homestayCollab) {
+          await window.homestayCollab.saveEvent(payload);
+        }
+        closeEditor();
+      } catch (err) {
+        editorError.textContent = '儲存失敗，請稍後再試 / Save failed.';
+        editorError.classList.remove('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!confirmModal.classList.contains('hidden')) closeConfirm();
+        else if (!editorModal.classList.contains('hidden')) closeEditor();
+        else if (!modal.classList.contains('hidden')) closeModal();
+      }
+    });
+
+    function openModal(dateStr, year, month, day) {
+      activeModalDateStr = dateStr;
+      const { events, schedules } = getMergedDayData(dateStr);
+
+      const wdIdx = new Date(year, month, day).getDay();
+      const wd = weekdayNames[wdIdx];
+
+      modalDate.textContent = dateStr;
+      modalWeekday.innerHTML = `<span class="lang-zh">${wd.zh}</span><span class="lang-en"> · ${wd.en}</span><span class="lang-ko"> · ${wd.ko}</span>`;
+
+      let html = '';
+
+      if (events.length === 0 && schedules.length === 0) {
+        html = `
+          <div class="text-center py-8 space-y-2">
+            <p class="text-sm font-bold text-muted lang-zh">這天目前還沒有行程</p>
+            <p class="text-xs text-muted lang-en">No events yet for this day.</p>
+            <p class="text-xs text-muted lang-ko">아직 등록된 일정이 없습니다.</p>
+          </div>
+        `;
+      }
+
+      if (events.length > 0) {
+        html += events.map((ev, idx) => `
+          <div class="bg-cream/70 rounded-2xl p-4 border border-sage/10 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${ev.badgeClass || 'bg-emerald-50 text-emerald-800'}">
+                <span class="lang-zh">${ev.badgeZh || '🟢 全家 / 共同'}</span>
+                <span class="lang-en">${ev.badgeEn || 'Family / Shared'}</span>
+                ${ev.badgeKo ? `<span class="lang-ko"> · ${ev.badgeKo}</span>` : ''}
+              </span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-action="edit-banner" data-idx="${idx}" class="px-2 py-1 rounded-lg bg-white border border-sage/15 text-[10px] font-semibold text-sage-dark hover:bg-sage-light transition-colors">
+                  <span class="lang-zh">編輯</span><span class="lang-en">Edit</span><span class="lang-ko">수정</span>
+                </button>
+                <button type="button" data-action="del-banner" data-idx="${idx}" class="px-2 py-1 rounded-lg bg-white border border-terracotta/20 text-[10px] font-semibold text-terracotta hover:bg-terracotta-light transition-colors">
+                  <span class="lang-zh">刪除</span><span class="lang-en">Del</span><span class="lang-ko">삭제</span>
+                </button>
+              </div>
+            </div>
+            <h4 class="text-base font-bold text-ink lang-zh">${ev.titleZh}</h4>
+            <p class="text-sm font-semibold text-sage-dark lang-en">${ev.titleEn || ev.titleZh}</p>
+            ${ev.titleKo ? `<p class="text-sm font-semibold text-sage lang-ko">${ev.titleKo}</p>` : ''}
+            <p class="text-xs sm:text-sm text-muted leading-relaxed lang-zh">${ev.descZh || ''}</p>
+            <p class="text-xs text-muted/90 leading-relaxed lang-en sub-text">${ev.descEn || ''}</p>
+            ${ev.descKo ? `<p class="text-xs text-muted/90 leading-relaxed lang-ko sub-text">${ev.descKo}</p>` : ''}
+          </div>
+        `).join('');
+      }
+
+      if (schedules.length > 0) {
+        html += `
+          <div class="pt-2 space-y-2">
+            <div class="flex items-center gap-2 px-1 flex-wrap">
+              <span class="text-xs font-bold text-sage-dark lang-zh">當天家人時間表</span>
+              <span class="text-xs font-bold text-sage lang-en">Daily Family Schedule</span>
+              <span class="text-xs font-bold text-sage/90 lang-ko">가족 일일 시간표</span>
+            </div>
+            <div class="space-y-1.5">
+              ${schedules.map((item, idx) => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs ${scheduleColorMap[item.color] || scheduleColorMap.green}">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                      <span class="font-bold tabular-nums shrink-0">${item.time}</span>
+                      <span class="font-semibold">
+                        <span class="lang-zh">${item.zh}</span>
+                        <span class="lang-en text-[11px] font-medium opacity-90">${item.en}</span>
+                        ${item.ko ? `<span class="lang-ko block text-[11px] font-medium opacity-90">${item.ko}</span>` : ''}
+                      </span>
+                    </div>
+                    ${item.notes ? `<p class="text-[10.5px] opacity-80 mt-0.5">${item.notes}</p>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-action="edit-sch" data-idx="${idx}" class="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-black/10 text-[10px] font-semibold" title="Edit">
+                      ✏️
+                    </button>
+                    <button type="button" data-action="del-sch" data-idx="${idx}" class="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-black/10 text-[10px] font-semibold" title="Delete">
+                      🗑️
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      modalEventsContainer.innerHTML = html;
+
+      // Attach Edit / Delete handlers
+      modalEventsContainer.querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const action = btn.dataset.action;
+          const idx = parseInt(btn.dataset.idx, 10);
+          if (action === 'edit-banner') openEditorForEdit(events[idx]);
+          else if (action === 'del-banner') openDeleteConfirm(events[idx]);
+          else if (action === 'edit-sch') openEditorForEdit(schedules[idx]);
+          else if (action === 'del-sch') openDeleteConfirm(schedules[idx]);
+        });
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex', 'modal-open');
+    }
+
+    function renderCalendar(monthIdx) {
+      currentMonthIdx = monthIdx;
+      const meta = monthsMeta[monthIdx];
+      const firstDay = new Date(meta.year, meta.month, 1).getDay();
+      calendarGrid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = (showDailyDetails ? 'min-h-[104px] sm:min-h-[132px]' : 'min-h-[76px] sm:min-h-[96px]') + ' rounded-xl';
+        calendarGrid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= meta.days; d++) {
+        const dateStr = `${meta.year}-${pad(meta.month + 1)}-${pad(d)}`;
+        const { events, schedules: daySchedule } = getMergedDayData(dateStr);
+        const hasSchedule = daySchedule.length > 0;
+        const isBeforeArrival = meta.month === 0 && d < 15;
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = [
+          showDailyDetails ? 'min-h-[104px] sm:min-h-[132px]' : 'min-h-[76px] sm:min-h-[96px]',
+          'rounded-xl p-1 sm:p-1.5 flex flex-col items-stretch justify-start text-left transition-all border overflow-hidden',
+          isBeforeArrival
+            ? 'bg-transparent border-transparent text-muted/35 cursor-default'
+            : 'bg-white border-sage/15 hover:border-sage hover:shadow-sm cursor-pointer active:scale-[0.98]',
+        ].join(' ');
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between mb-1 px-0.5';
+
+        const num = document.createElement('span');
+        num.className = 'text-[11px] sm:text-xs font-bold ' + (isBeforeArrival ? 'text-muted/35' : 'text-ink');
+        num.textContent = d;
+        topRow.appendChild(num);
+
+        // Indicator dot when collapsed
+        if (hasSchedule && !showDailyDetails) {
+          const dot = document.createElement('span');
+          dot.className = 'w-2 h-2 rounded-full bg-purple-500 shrink-0';
+          dot.title = 'Daily family schedule available';
+          topRow.appendChild(dot);
+        }
+
+        cell.appendChild(topRow);
+
+        const list = document.createElement('div');
+        list.className = 'flex flex-col gap-1 w-full';
+
+        if (events.length > 0) {
+          events.forEach((ev) => {
+            const pill = document.createElement('span');
+            pill.className = `block w-full truncate rounded-md px-1 py-0.5 text-[9px] sm:text-[10px] font-semibold leading-tight ${ev.pillClass || 'bg-emerald-600 text-white'}`;
+            pill.innerHTML = `<span class="lang-zh">${ev.pillZh}</span><span class="lang-en">${ev.pillEn}</span>`;
+            list.appendChild(pill);
+          });
+        }
+
+        if (showDailyDetails && hasSchedule) {
+          daySchedule.forEach((item) => {
+            const sPill = document.createElement('span');
+            const colorCls = scheduleColorMap[item.color] || scheduleColorMap.green;
+            sPill.className = `block w-full rounded-md px-1 py-0.5 border text-[8.5px] sm:text-[9.5px] leading-tight truncate ${colorCls}`;
+            const timeShort = (!item.time || item.time === 'All day') ? '' : `${item.time.split('–')[0]} `;
+            sPill.innerHTML = `<span class="font-bold tabular-nums">${timeShort}</span><span class="lang-zh">${item.zh}</span><span class="lang-en">${item.en}</span>`;
+            list.appendChild(sPill);
+          });
+        }
+
+        if (events.length > 0 || (showDailyDetails && hasSchedule)) {
+          cell.appendChild(list);
+        }
+
+        if (!isBeforeArrival) {
+          cell.addEventListener('click', () => openModal(dateStr, meta.year, meta.month, d));
+        }
+
+        calendarGrid.appendChild(cell);
+      }
+    }
+
+    // Expand / Collapse Daily Details Toggle
+    toggleDetailsBtn.addEventListener('click', () => {
+      showDailyDetails = !showDailyDetails;
+      if (showDailyDetails) {
+        toggleDetailsIcon.textContent = '▾';
+        toggleDetailsLabel.innerHTML = '<span class="lang-zh">收合每日明細</span><span class="lang-en">Collapse Details</span><span class="lang-ko">상세 접기</span>';
+        toggleDetailsBtn.classList.add('bg-sage-light', 'text-sage-dark', 'border-sage/20');
+        toggleDetailsBtn.classList.remove('bg-white', 'text-muted', 'border-sage/15');
+      } else {
+        toggleDetailsIcon.textContent = '▸';
+        toggleDetailsLabel.innerHTML = '<span class="lang-zh">展開每日明細</span><span class="lang-en">Show Details</span><span class="lang-ko">상세 보기</span>';
+        toggleDetailsBtn.classList.remove('bg-sage-light', 'text-sage-dark', 'border-sage/20');
+        toggleDetailsBtn.classList.add('bg-white', 'text-muted', 'border-sage/15');
+      }
+      renderCalendar(currentMonthIdx);
+    });
+
+    // Month Tabs
+    monthTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = parseInt(tab.dataset.month, 10);
+        monthTabs.forEach((t) => {
+          if (t === tab) {
+            t.classList.add('bg-white', 'text-sage-dark', 'shadow-sm');
+            t.classList.remove('text-muted', 'hover:text-ink');
+          } else {
+            t.classList.remove('bg-white', 'text-sage-dark', 'shadow-sm');
+            t.classList.add('text-muted', 'hover:text-ink');
+          }
+        });
+        renderCalendar(idx);
+      });
+    });
+
+    // Initial render
+    renderCalendar(0);
+
+    // --- 4. Accordion Toggle (All start collapsed by default) ---
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        trigger.closest('.accordion-item').classList.toggle('open');
+      });
+    });
+
+    // --- 5. Home Tour & Family Photos Gallery + Lightbox ---
+    const homePhotos = [
+      {
+        src: 'family.jpg',
+        titleZh: '全家福',
+        titleEn: 'Our Family',
+        titleKo: '우리 가족',
+        captionZh: '歡迎來到我們家！期待與你一起創造美好回憶。',
+        captionEn: 'Welcome to our home! Looking forward to making great memories together.',
+        captionKo: '우리 집에 오신 것을 환영합니다! 함께 좋은 추억을 만들어요.',
+      },
+      {
+        src: 'living-room.jpg',
+        titleZh: '客廳（榻榻米空間）',
+        titleEn: 'Living Room (Tatami Area)',
+        titleKo: '거실 (다다미 공간)',
+        captionZh: '一進門先看到客廳，白天採光很好，是吃飯、閱讀與交流的主要空間。',
+        captionEn: 'Bright, sunlit tatami living room for dining, studying, and hanging out together.',
+        captionKo: '햇살이 잘 드는 다다미 거실로 식사, 공부, 대화를 나누는 주 공간입니다.',
+      },
+      {
+        src: 'room-route.jpg',
+        titleZh: '房間與衛浴動線',
+        titleEn: 'Route to Room & Bathroom',
+        titleKo: '방 및 욕실 동선',
+        captionZh: '從客廳沿巧拼向左走，橘色箭頭即為你的房間，直走到底為廁所與衛浴。',
+        captionEn: 'Walk left from the living room: the orange arrow points to your room, and straight ahead is the bathroom.',
+        captionKo: '거실 왼쪽으로 가면 주황색 화살표가 방 입구이고, 직진하면 욕실입니다.',
+      },
+      {
+        src: 'guest-room.jpg',
+        titleZh: '你的房間',
+        titleEn: 'Your Bedroom',
+        titleKo: '게스트룸 (내 방)',
+        captionZh: '附有床鋪與收納層架，可搬小書桌在房間使用，也歡迎在客廳讀書交流。',
+        captionEn: 'Equipped with a bed and shelving. A small desk can be added, or feel free to study in the living room.',
+        captionKo: '침대와 수납 선반이 있으며, 작은 책상을 놓거나 거실에서 공부할 수 있습니다.',
+      },
+      {
+        src: 'kitchen-bath.jpg',
+        titleZh: '廚房與衛浴',
+        titleEn: 'Kitchen & Bathroom',
+        titleKo: '주방 및 욕실',
+        captionZh: '共同使用的廚房與衛浴空間，隨時歡迎自由使用並請協助保持整潔。',
+        captionEn: 'Shared kitchen and bathroom. Please feel free to use them and help keep them tidy.',
+        captionKo: '공용 주방과 욕실입니다. 자유롭게 사용하시고 깔끔하게 유지해 주세요.',
+      },
+    ];
+
+    const galleryGrid = document.getElementById('home-gallery-grid');
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxBackdrop = document.getElementById('lightbox-backdrop');
+    const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxFallback = document.getElementById('lightbox-fallback');
+    const lightboxFallbackFile = document.getElementById('lightbox-fallback-file');
+    const lightboxTitleZh = document.getElementById('lightbox-title-zh');
+    const lightboxTitleEn = document.getElementById('lightbox-title-en');
+    const lightboxTitleKo = document.getElementById('lightbox-title-ko');
+    const lightboxCaptionZh = document.getElementById('lightbox-caption-zh');
+    const lightboxCaptionEn = document.getElementById('lightbox-caption-en');
+    const lightboxCaptionKo = document.getElementById('lightbox-caption-ko');
+
+    function openLightbox(photo) {
+      lightboxFallback.classList.add('hidden');
+      lightboxFallback.classList.remove('flex');
+      lightboxImg.classList.remove('hidden');
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = `${photo.titleZh} / ${photo.titleEn}`;
+      lightboxImg.onerror = () => {
+        lightboxImg.classList.add('hidden');
+        lightboxFallbackFile.textContent = photo.src;
+        lightboxFallback.classList.remove('hidden');
+        lightboxFallback.classList.add('flex');
+      };
+
+      lightboxTitleZh.textContent = photo.titleZh;
+      lightboxTitleEn.textContent = photo.titleEn;
+      lightboxTitleKo.textContent = photo.titleKo;
+      lightboxCaptionZh.textContent = photo.captionZh;
+      lightboxCaptionEn.textContent = photo.captionEn;
+      lightboxCaptionKo.textContent = photo.captionKo;
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex', 'modal-open');
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex', 'modal-open');
+      lightboxImg.src = '';
+    }
+
+    if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    if (galleryGrid) {
+      galleryGrid.innerHTML = homePhotos.map((photo, idx) => `
+        <button type="button" data-photo-idx="${idx}" class="group bg-white rounded-2xl overflow-hidden shadow-card border border-sage/10 hover:border-sage hover:shadow-soft transition-all text-left flex flex-col">
+          <div class="relative aspect-[4/3] w-full bg-sage-light/50 overflow-hidden">
+            <img
+              src="${photo.src}"
+              alt="${photo.titleZh} / ${photo.titleEn}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center gap-1.5 p-4 text-center bg-sage-light/60 text-sage-dark">
+              <span class="text-2xl">📷</span>
+              <span class="text-xs font-bold">${photo.src}</span>
+              <span class="text-[10px] text-muted lang-zh">放入同資料夾即可顯示</span>
+              <span class="text-[10px] text-muted lang-en">Place file in same folder</span>
+              <span class="text-[10px] text-muted lang-ko">같은 폴더에 넣어 주세요</span>
+            </div>
+            <span class="absolute bottom-2 right-2 px-2 py-1 rounded-full bg-ink/55 text-white text-[10px] font-semibold backdrop-blur-sm opacity-90 group-hover:opacity-100">
+              🔍
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-1">
+            <h4 class="text-sm font-bold text-ink lang-zh">${photo.titleZh}</h4>
+            <p class="text-xs font-semibold text-sage-dark lang-en">${photo.titleEn}</p>
+            <p class="text-[11px] font-semibold text-sage lang-ko">${photo.titleKo}</p>
+            <p class="text-xs text-muted leading-relaxed mt-1 lang-zh">${photo.captionZh}</p>
+            <p class="text-[11px] text-muted/90 leading-relaxed lang-en sub-text">${photo.captionEn}</p>
+            <p class="text-[11px] text-muted/90 leading-relaxed lang-ko sub-text">${photo.captionKo}</p>
+          </div>
+        </button>
+      `).join('');
+
+      galleryGrid.querySelectorAll('[data-photo-idx]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = parseInt(card.dataset.photoIdx, 10);
+          openLightbox(homePhotos[idx]);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
